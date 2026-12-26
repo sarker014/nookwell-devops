@@ -1,0 +1,10 @@
+﻿# SSH Keys & Secrets
+*.pem
+*.key
+*.ppk
+.env
+
+# Terraform
+**/.terraform/
+*.tfstate*
+*.tfvars

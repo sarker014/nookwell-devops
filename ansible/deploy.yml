@@ -1,0 +1,31 @@
+---
+- name: Install Docker and deploy Nookwell web application
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Update all system packages
+      yum:
+        name: "*"
+        state: latest
+
+    - name: Install Docker
+      yum:
+        name: docker
+        state: present
+
+    - name: Start and enable Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Pull Nookwell image from Docker Hub
+      command: docker pull salim014/nookwell-web:v1
+
+    - name: Remove existing nookwell-app container if running
+      command: docker rm -f nookwell-app
+      ignore_errors: yes
+
+    - name: Run Nookwell container on port 80
+      command: docker run -d --name nookwell-app --restart always -p 80:80 salim014/nookwell-web:v1
